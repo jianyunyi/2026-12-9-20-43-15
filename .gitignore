@@ -15,3 +15,6 @@ data/
 
 # 生图工具输出产物
 dsh-image-gen/
+
+# 服务端构建产物
+dist-server/
