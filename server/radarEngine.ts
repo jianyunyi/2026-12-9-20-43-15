@@ -11,6 +11,8 @@ import type {
   TutorialStep,
 } from '../src/types/radar';
 import { FREEBIE_ITEMS } from '../src/data/freebieRadarData';
+import { collectBuiltinFeed } from './rssCollector';
+import { toFreebieItem } from './rssMapper';
 import { createPersistentStore } from './jsonPersistence';
 import { logger, describeError } from './logger';
 
@@ -705,6 +707,24 @@ export async function getAggregatedRadarFeed(forceRefresh = false): Promise<Live
     ...item,
     dataOrigin: 'sample' as const,
   }));
+  // 内置 RSS 源：46 个实测可直连的源，映射成 FreebieItem 后并入 live 列表。
+  // 单独 try——这一批挂了不该把 Epic/GamerPower/V2EX 的结果一起带走。
+  try {
+    const builtin = await collectBuiltinFeed({ limit: 46 });
+    if (builtin.items.length) {
+      const mapped = builtin.items.slice(0, 80).map(toFreebieItem);
+      liveItems.push(...mapped);
+      liveSources.push({
+        id: 'builtin-rss',
+        name: '内置 RSS 源',
+        status: 'live',
+        count: mapped.length,
+      });
+    }
+  } catch (error) {
+    logger.warn('builtin_rss_merge_failed', { message: error instanceof Error ? error.message : 'unknown' });
+  }
+
   const markedLiveItems = liveItems.map((item) => ({
     ...item,
     dataOrigin: 'live' as const,
