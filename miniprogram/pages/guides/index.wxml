@@ -1,0 +1,58 @@
+<view class="page-veil"></view>
+
+<view class="page-wrap">
+  <view class="page-content">
+    <view class="page-head anim-fade">
+      <text class="page-head-eyebrow">Guides</text>
+      <text class="page-head-title">实操教程</text>
+      <text class="page-head-sub">从注册到领取，每步都有可复制的参数</text>
+    </view>
+
+    <!-- 难度分段 -->
+    <view class="seg-wrap anim-rise d1">
+      <view class="seg-row">
+        <view
+          wx:for="{{levels}}"
+          wx:key="*this"
+          data-level="{{item}}"
+          bindtap="onSelectLevel"
+          class="seg-item {{selectedLevel === item ? 'seg-active' : ''}}"
+        >
+          {{item}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 列表 -->
+    <view class="guide-list" wx:if="{{guides.length > 0}}">
+      <view
+        wx:for="{{guides}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        style="--i: {{index < 8 ? index : 8}}"
+        bindtap="onOpenDetail"
+        class="guide-item anim-stagger {{index > 0 ? 'guide-sep' : ''}}"
+      >
+        <view class="guide-line1">
+          <text class="feed-meta">{{item.categoryLabel}} · {{item.difficulty}} · {{item.steps.length}} 步</text>
+          <text class="feed-value num-mono">{{item.valueLabel}}</text>
+        </view>
+
+        <view class="guide-title">{{item.title}}</view>
+
+        <view class="guide-progress">
+          <view class="thin-track guide-track">
+            <view class="thin-fill" style="width: {{item.steps.length ? (item.doneCount / item.steps.length * 100) : 0}}%"></view>
+          </view>
+          <text class="guide-pct num-mono">{{item.doneCount}}/{{item.steps.length}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card empty-box anim-fade" wx:else>
+      <view class="empty-mark"></view>
+      <text class="empty-title">该难度下暂无教程</text>
+      <text class="empty-desc">试试切换到「全部」</text>
+    </view>
+  </view>
+</view>

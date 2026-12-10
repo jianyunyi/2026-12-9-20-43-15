@@ -1,0 +1,584 @@
+/* ============================================================
+   详情页 · 生活方式极简
+   大标题 + 事实行 + 无框步骤列表
+   ============================================================ */
+/* —— 加载与缺失状态 —— */
+.detail-state {
+  min-height: 70vh;
+}
+
+.state-box {
+  min-height: 58vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.state-mark {
+  width: 72rpx;
+  height: 3rpx;
+  margin-bottom: 28rpx;
+  background: var(--mist-300);
+}
+
+.state-mark-warm {
+  background: var(--oat-deep);
+}
+
+.detail-wrap {
+  padding-bottom: calc(300rpx + env(safe-area-inset-bottom));
+}
+
+/* —— 头部 —— */
+.detail-head {
+  padding: 8rpx 0 40rpx;
+}
+
+.detail-title {
+  display: block;
+  margin-top: 20rpx;
+  font-size: 46rpx;
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  color: var(--text-strong);
+}
+
+.detail-summary {
+  display: block;
+  margin-top: 18rpx;
+  font-size: 26rpx;
+  line-height: 1.72;
+  color: var(--text-secondary);
+}
+
+/* —— 头部操作 —— */
+.head-actions {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  margin-top: 28rpx;
+}
+
+.head-action {
+  height: 60rpx;
+  line-height: 58rpx;
+  padding: 0 28rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid var(--hairline);
+  font-size: 23rpx;
+  color: var(--text-secondary);
+  transition: background var(--t-base) var(--ease-soft), color var(--t-base) var(--ease-soft),
+    border-color var(--t-base) var(--ease-soft);
+}
+
+.head-action-on {
+  background: var(--mist-50);
+  border-color: rgba(169, 188, 203, 0.54);
+  color: var(--mist-ink);
+  font-weight: 500;
+}
+
+/* —— 事实行 —— */
+.facts-band {
+  display: flex;
+  padding: 28rpx 0;
+  border-top: 1rpx solid var(--hairline);
+  border-bottom: 1rpx solid var(--hairline);
+}
+
+.fact-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.fact-col + .fact-col {
+  padding-left: 24rpx;
+  border-left: 1rpx solid var(--hairline);
+}
+
+.stat-label {
+  font-size: 21rpx;
+  color: var(--text-muted);
+}
+
+.fact-val {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: var(--text-strong);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* —— 提示条 —— */
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  margin-top: 28rpx;
+  padding: 24rpx 28rpx;
+  border-radius: var(--r-sm);
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.notice-warm {
+  background: var(--warm-soft);
+  color: var(--warm-ink);
+}
+
+.notice-val {
+  margin-left: auto;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* —— 外链中转 —— */
+.transfer-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24rpx;
+  margin-top: 32rpx;
+  padding: 28rpx 0;
+  border-top: 1rpx solid var(--hairline);
+  border-bottom: 1rpx solid var(--hairline);
+}
+
+.transfer-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.transfer-title {
+  font-size: 27rpx;
+  font-weight: 500;
+  color: var(--text-strong);
+  margin-bottom: 6rpx;
+}
+
+.transfer-arrow {
+  font-size: 23rpx;
+  color: var(--mist-ink);
+  flex-shrink: 0;
+}
+
+/* —— 步骤 —— */
+.select-all-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin: 20rpx 0 4rpx;
+}
+
+.select-all-btn {
+  font-size: 22rpx;
+  color: var(--text-muted);
+  padding: 8rpx 0 8rpx 20rpx;
+  border-bottom: 1rpx solid transparent;
+}
+
+.select-all-active {
+  color: var(--mist-ink);
+  border-bottom-color: var(--mist-ink);
+}
+
+.select-all-done {
+  color: var(--text-muted);
+}
+
+.step-list {
+  margin-top: 8rpx;
+}
+
+.step-item {
+  padding: 34rpx 0;
+}
+
+.step-sep {
+  border-top: 1rpx solid var(--hairline-soft);
+}
+
+.step-main {
+  display: flex;
+  gap: 24rpx;
+}
+
+.step-num {
+  width: 44rpx;
+  flex-shrink: 0;
+  font-size: 21rpx;
+  font-weight: 500;
+  line-height: 1.7;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  text-align: left;
+}
+
+.step-done {
+  color: var(--mist-ink);
+  font-weight: 600;
+}
+
+.step-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.step-title {
+  font-size: 29rpx;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-strong);
+}
+
+.step-title-done {
+  color: var(--text-muted);
+  text-decoration: line-through;
+  text-decoration-color: rgba(60, 56, 50, 0.2);
+}
+
+.step-desc {
+  margin-top: 10rpx;
+  font-size: 25rpx;
+  line-height: 1.68;
+  color: var(--text-secondary);
+}
+
+/* —— 复制条 —— */
+.copy-bar {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin: 20rpx 0 0 68rpx;
+  padding: 18rpx 22rpx;
+  border-radius: var(--r-xs);
+  background: var(--surface-oat);
+}
+
+.copy-code {
+  flex: 1;
+  min-width: 0;
+  font-size: 21rpx;
+  color: var(--text-secondary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.copy-btn {
+  font-size: 21rpx;
+  font-weight: 500;
+  color: var(--mist-ink);
+  flex-shrink: 0;
+  padding-left: 8rpx;
+}
+
+/* —— 避坑 —— */
+.warn-list {
+  border-top: 1rpx solid var(--hairline);
+}
+
+.warn-line {
+  display: flex;
+  gap: 20rpx;
+  padding: 24rpx 0;
+  font-size: 24rpx;
+  line-height: 1.66;
+  color: var(--text-secondary);
+}
+
+.warn-line + .warn-line {
+  border-top: 1rpx solid var(--hairline-soft);
+}
+
+.warn-idx {
+  flex-shrink: 0;
+  font-size: 21rpx;
+  color: var(--warm-ink);
+  line-height: 1.9;
+}
+
+.warn-text {
+  flex: 1;
+}
+
+/* —— 投票 —— */
+.vote-actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.vote-btn {
+  flex: 1;
+  height: 88rpx;
+  line-height: 86rpx;
+  text-align: center;
+  border-radius: 999rpx;
+  border: 1rpx solid var(--hairline);
+  font-size: 25rpx;
+  color: var(--text-primary);
+  background: transparent;
+  transition: background var(--t-base) var(--ease-soft), border-color var(--t-base) var(--ease-soft),
+    color var(--t-base) var(--ease-soft);
+}
+
+.vote-valid-active {
+  background: var(--mist-50);
+  border-color: rgba(169, 188, 203, 0.6);
+  color: var(--mist-ink);
+  font-weight: 500;
+}
+
+.vote-expired-active {
+  background: var(--warm-soft);
+  border-color: rgba(227, 218, 203, 0.9);
+  color: var(--warm-ink);
+  font-weight: 500;
+}
+
+.vote-note {
+  margin-top: 18rpx;
+  font-size: 21rpx;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* —— 完成引导条 —— */
+.nudge-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(190rpx + env(safe-area-inset-bottom));
+  z-index: 40;
+  padding: 0 44rpx;
+}
+
+.nudge-bar {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 24rpx 28rpx;
+  border-radius: var(--r-md);
+  background: var(--text-strong);
+  animation: slide-up 460ms var(--ease-soft) both;
+}
+
+.nudge-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.nudge-title {
+  font-size: 25rpx;
+  font-weight: 500;
+  color: #FFFFFF;
+}
+
+.nudge-sub {
+  margin-top: 4rpx;
+  font-size: 21rpx;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.nudge-btn {
+  height: 60rpx;
+  line-height: 60rpx;
+  padding: 0 26rpx;
+  border-radius: 999rpx;
+  background: #FFFFFF;
+  color: var(--text-strong);
+  font-size: 23rpx;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.nudge-close {
+  width: 44rpx;
+  height: 44rpx;
+  line-height: 44rpx;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 22rpx;
+  flex-shrink: 0;
+}
+
+/* —— 吸底操作栏 —— */
+.sticky-cta {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  gap: 16rpx;
+  padding: 22rpx 44rpx calc(22rpx + env(safe-area-inset-bottom));
+  background: rgba(251, 250, 247, 0.94);
+  -webkit-backdrop-filter: blur(24rpx) saturate(140%);
+  backdrop-filter: blur(24rpx) saturate(140%);
+  border-top: 1rpx solid var(--hairline-soft);
+  animation: slide-up 460ms var(--ease-soft) both;
+}
+
+.cta-copy {
+  width: 210rpx;
+  flex-shrink: 0;
+}
+
+.cta-claim {
+  flex: 1;
+}
+
+/* —— 抽屉 —— */
+.sheet-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(43, 42, 40, 0.32);
+  animation: quiet-fade 260ms var(--ease-soft) both;
+}
+
+.sheet-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 18rpx 44rpx calc(40rpx + env(safe-area-inset-bottom));
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  background: var(--canvas);
+  animation: sheet-up 460ms var(--ease-soft) both;
+}
+
+.sheet-handle {
+  width: 72rpx;
+  height: 6rpx;
+  margin: 0 auto 28rpx;
+  border-radius: 999rpx;
+  background: var(--oat-deep);
+}
+
+.sheet-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20rpx;
+  margin-bottom: 32rpx;
+}
+
+.sheet-head-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.sheet-kicker {
+  font-size: 21rpx;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.sheet-title {
+  margin-top: 12rpx;
+  font-size: 38rpx;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  color: var(--text-strong);
+}
+
+.sheet-close {
+  width: 52rpx;
+  height: 52rpx;
+  line-height: 52rpx;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 22rpx;
+  flex-shrink: 0;
+}
+
+.guide-steps {
+  border-top: 1rpx solid var(--hairline);
+}
+
+.guide-line {
+  display: flex;
+  gap: 22rpx;
+  padding: 26rpx 0;
+  font-size: 25rpx;
+  line-height: 1.66;
+}
+
+.guide-line + .guide-line {
+  border-top: 1rpx solid var(--hairline-soft);
+}
+
+.guide-idx {
+  font-size: 21rpx;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+  line-height: 1.95;
+}
+
+.guide-copy {
+  flex: 1;
+  color: var(--text-primary);
+}
+
+.sheet-actions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 36rpx;
+}
+
+.sheet-btn {
+  flex: 1;
+}
+
+/* —— gamify 覆盖：详情页操作控件厚底化 —— */
+.copy-btn,
+.vote-btn,
+.select-all-btn,
+.nudge-btn {
+  border: 3rpx solid var(--hairline);
+  box-shadow: 0 6rpx 0 var(--hairline);
+  font-weight: 800;
+  transition: transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 150ms;
+}
+
+.copy-btn:active,
+.vote-btn:active,
+.select-all-btn:active,
+.nudge-btn:active {
+  transform: translateY(4rpx);
+  box-shadow: 0 2rpx 0 var(--hairline);
+}
+
+.btn-primary {
+  border-radius: 30rpx;
+  border-bottom: 8rpx solid rgba(0, 0, 0, 0.18);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+.btn-primary:active {
+  transform: translateY(4rpx);
+  border-bottom-width: 3rpx;
+}
+
+.btn-secondary {
+  border: 3rpx solid var(--hairline);
+  border-radius: 30rpx;
+  box-shadow: 0 6rpx 0 var(--hairline);
+  font-weight: 800;
+}
+
+.btn-secondary:active {
+  transform: translateY(4rpx);
+  box-shadow: 0 2rpx 0 var(--hairline);
+}

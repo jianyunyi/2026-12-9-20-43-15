@@ -1,0 +1,180 @@
+/* ============================================================
+   渠道页 · 生活方式极简
+   ============================================================ */
+
+/* —— 数据源列表 —— */
+.source-list {
+  margin-top: 28rpx;
+  border-top: 1rpx solid var(--hairline);
+}
+
+.source-row {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 30rpx 0;
+}
+
+.source-sep {
+  border-top: 1rpx solid var(--hairline-soft);
+}
+
+.source-off .source-info {
+  opacity: 0.4;
+}
+
+.source-info {
+  flex: 1;
+  min-width: 0;
+  transition: opacity var(--t-base) var(--ease-soft);
+}
+
+.source-name {
+  font-size: 27rpx;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-strong);
+}
+
+.source-meta {
+  margin-top: 6rpx;
+  font-size: 21rpx;
+  color: var(--text-muted);
+}
+
+.source-note {
+  margin-top: 32rpx;
+  font-size: 21rpx;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+/* —— 关键词输入：下划线式 —— */
+.rule-form {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  border-bottom: 1rpx solid var(--hairline);
+}
+
+.rule-input {
+  flex: 1;
+  min-width: 0;
+  height: 84rpx;
+  font-size: 26rpx;
+  color: var(--text-primary);
+  background: transparent;
+}
+
+.rule-btn {
+  flex-shrink: 0;
+  font-size: 23rpx;
+  color: var(--mist-ink);
+  padding: 10rpx 0 10rpx 16rpx;
+}
+
+.rule-btn-dark {
+  color: var(--warm-ink);
+}
+
+/* —— 关键词胶囊：线框 —— */
+.chip-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+  margin-top: 24rpx;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 56rpx;
+  line-height: 54rpx;
+  padding: 0 22rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  border: 1rpx solid var(--hairline);
+  transition: background var(--t-base) var(--ease-soft), border-color var(--t-base) var(--ease-soft);
+}
+
+.chip-sub {
+  border-color: rgba(169, 188, 203, 0.54);
+  background: var(--mist-50);
+  color: var(--mist-ink);
+}
+
+.chip-block {
+  border-color: rgba(227, 218, 203, 0.95);
+  background: var(--warm-soft);
+  color: var(--warm-ink);
+}
+
+.chip-add {
+  border-style: dashed;
+  color: var(--text-muted);
+  background: transparent;
+}
+
+.suggest-label {
+  margin-top: 36rpx;
+  font-size: 21rpx;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+/* —— gamify 覆盖：渠道 —— */
+.source-list {
+  border: 4rpx solid var(--hairline);
+  border-radius: 40rpx;
+  box-shadow: 0 8rpx 0 var(--hairline);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.source-row {
+  padding: 28rpx 30rpx;
+}
+
+.source-name {
+  font-weight: 900;
+  color: var(--text-strong);
+}
+
+.source-meta,
+.source-note {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.chip {
+  height: 56rpx;
+  padding: 0 24rpx;
+  border-radius: 999rpx;
+  border: 3rpx solid var(--hairline);
+  box-shadow: 0 5rpx 0 var(--hairline);
+  font-size: 23rpx;
+  font-weight: 800;
+  background: #fff;
+}
+
+.chip-add {
+  background: #fff0e8;
+  border-color: #f5d9c6;
+  color: var(--mist-ink);
+}
+
+.rule-btn {
+  border-radius: 26rpx;
+  border: 3rpx solid var(--hairline);
+  border-bottom: 7rpx solid var(--hairline);
+  font-weight: 900;
+}
+
+.rule-btn:active {
+  transform: translateY(4rpx);
+}
+
+.rule-btn-dark {
+  background: #ff6b2c;
+  border-color: #cc420d;
+  color: #fff;
+}

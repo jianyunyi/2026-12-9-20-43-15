@@ -1,0 +1,150 @@
+<view class="page-veil"></view>
+
+<view class="page-wrap">
+  <view class="page-content">
+    <view class="page-head anim-fade">
+      <text class="page-head-eyebrow">Ledger</text>
+      <text class="page-head-title">我的账本</text>
+      <text class="page-head-sub">累计省下的真金白银</text>
+    </view>
+
+    <!-- 微信登录 / 个人资料 -->
+    <view class="g-card profile-card anim-rise">
+      <block wx:if="{{isLoggedIn}}">
+        <button class="profile-avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+          <image wx:if="{{user.avatarUrl}}" class="profile-avatar" src="{{user.avatarUrl}}" mode="aspectFill" />
+          <view wx:else class="profile-avatar profile-avatar-empty">{{avatarFallback}}</view>
+          <view class="profile-avatar-edit">换</view>
+        </button>
+
+        <view class="profile-info">
+          <input
+            class="profile-name-input"
+            type="nickname"
+            value="{{user.nickname}}"
+            placeholder="点击设置昵称"
+            placeholder-class="profile-name-ph"
+            bindblur="onNicknameBlur"
+            bindconfirm="onNicknameBlur"
+          />
+          <text class="profile-meta">已登录 · ID {{user.userId}}</text>
+        </view>
+
+        <view class="profile-action" bindtap="onLogout">退出</view>
+      </block>
+
+      <block wx:else>
+        <view class="profile-avatar profile-avatar-empty profile-avatar-guest">?</view>
+        <view class="profile-info">
+          <text class="profile-name">未登录</text>
+          <text class="profile-meta">登录后领取与收藏可跨设备同步</text>
+        </view>
+        <view class="profile-action profile-action-primary" bindtap="onLogin">微信登录</view>
+      </block>
+    </view>
+
+    <!-- 账本金额 -->
+    <view class="ledger anim-rise d1">
+      <view class="ledger-amount num-mono"><text class="ledger-unit">¥</text>{{savedYuan}}</view>
+
+      <view class="stat-band ledger-band">
+        <view class="stat-item">
+          <text class="stat-label">已领羊毛</text>
+          <text class="stat-value num-mono">{{claimedItems.length}}<text class="stat-unit">项</text></text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-label">完成步骤</text>
+          <text class="stat-value num-mono">{{totalStepsDone}}<text class="stat-unit">步</text></text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-label">关键词</text>
+          <text class="stat-value num-mono">{{keywordRuleCount}}<text class="stat-unit">条</text></text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 跨端同步 -->
+    <view class="section-head">
+      <text class="section-title">跨端同步</text>
+      <text class="section-hint">与网页版互通</text>
+    </view>
+
+    <view class="sync-desc">打包账本、步骤进度、渠道与关键词规则，发给微信「文件传输助手」即可跨设备恢复。</view>
+
+    <view class="btn-primary sync-btn" bindtap="onExportSyncCode">生成并复制同步口令</view>
+    <view class="code-preview num-mono" wx:if="{{exportedCode}}">{{exportedCode}}</view>
+
+    <view class="sync-divider">
+      <text class="sync-divider-text">或从其他设备恢复</text>
+    </view>
+
+    <textarea
+      class="import-textarea num-mono"
+      value="{{importInput}}"
+      placeholder="粘贴以 SHIBEI1: 开头的同步口令…"
+      bindinput="onImportInput"
+      maxlength="32768"
+    />
+    <view class="import-error" wx:if="{{importError}}">{{importError}}</view>
+    <view class="restore-btn" bindtap="onRestoreSyncCode">验证并恢复</view>
+
+    <!-- 已领取清单 -->
+    <view class="section-head">
+      <text class="section-title">已领取</text>
+      <text class="section-hint num-mono">{{claimedItems.length}} 项</text>
+    </view>
+
+    <view class="claimed-list" wx:if="{{claimedItems.length > 0}}">
+      <view
+        wx:for="{{claimedItems}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onOpenDetail"
+        class="claimed-row anim-stagger {{index > 0 ? 'claimed-sep' : ''}}"
+        style="--i: {{index}}"
+      >
+        <view class="claimed-info">
+          <view class="claimed-name">{{item.title}}</view>
+          <text class="claimed-meta">{{item.sourceName}} · {{item.valueLabel}}</text>
+        </view>
+        <text class="claimed-arrow">›</text>
+      </view>
+    </view>
+
+    <view class="card empty-box anim-fade" wx:else>
+      <view class="empty-mark"></view>
+      <text class="empty-title">账本还是空的</text>
+      <text class="empty-desc">进入任意教程页点击「标记已领取」即可计入</text>
+    </view>
+
+    <!-- 收藏的教程 -->
+    <view class="section-head">
+      <text class="section-title">收藏的教程</text>
+      <text class="section-hint num-mono">{{bookmarkedItems.length}} 篇</text>
+    </view>
+
+    <view class="claimed-list" wx:if="{{bookmarkedItems.length > 0}}">
+      <view
+        wx:for="{{bookmarkedItems}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onOpenDetail"
+        class="claimed-row anim-stagger {{index > 0 ? 'claimed-sep' : ''}}"
+        style="--i: {{index}}"
+      >
+        <view class="claimed-info">
+          <view class="claimed-name">{{item.title}}</view>
+          <text class="claimed-meta">{{item.sourceName}} · {{item.valueLabel}} · {{item.steps.length}} 步</text>
+        </view>
+        <text class="claimed-arrow">›</text>
+      </view>
+    </view>
+
+    <view class="card empty-box anim-fade" wx:else>
+      <view class="empty-mark"></view>
+      <text class="empty-title">还没有收藏教程</text>
+      <text class="empty-desc">在教程详情页点「收藏教程」，方便换机或续期时复查</text>
+    </view>
+  </view>
+</view>
+

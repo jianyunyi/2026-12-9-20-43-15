@@ -1,0 +1,343 @@
+/* ============================================================
+   复盘页 · 周期统计
+   ============================================================ */
+
+.stats-head {
+  padding-bottom: 30rpx;
+}
+
+/* —— 总额卡 —— */
+.total-card {
+  margin-top: 28rpx;
+}
+
+.stat-label {
+  font-size: 21rpx;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+.total-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14rpx;
+  margin-top: 10rpx;
+}
+
+.total-value {
+  font-size: 68rpx;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--text-strong);
+}
+
+.total-unit {
+  font-size: 34rpx;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-right: 4rpx;
+}
+
+.total-delta {
+  font-size: 24rpx;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.delta-down {
+  color: var(--warm-ink);
+}
+
+.total-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18rpx;
+}
+
+.total-track {
+  margin-top: 12rpx;
+}
+
+/* —— 7 日走势 —— */
+.chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.chart-title {
+  font-size: 27rpx;
+  font-weight: 500;
+  color: var(--text-strong);
+}
+
+.bar-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10rpx;
+}
+
+.bar-col {
+  flex: 1;
+  text-align: center;
+  min-width: 0;
+}
+
+.bar-val {
+  display: block;
+  font-size: 18rpx;
+  color: var(--text-muted);
+  margin-bottom: 8rpx;
+  height: 22rpx;
+}
+
+.bar-track {
+  height: 172rpx;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.bar-fill {
+  width: 100%;
+  max-width: 46rpx;
+  border-radius: 12rpx 12rpx 0 0;
+  transition: height var(--t-slow) var(--ease-soft);
+}
+
+.bar-today {
+  background: var(--mist-700);
+}
+
+.bar-normal {
+  background: var(--mist-300);
+}
+
+.bar-zero {
+  background: var(--hairline);
+}
+
+.bar-label {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 19rpx;
+  color: var(--text-muted);
+}
+
+.bar-label-today {
+  color: var(--text-strong);
+  font-weight: 500;
+}
+
+/* —— 分类 —— */
+.cat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.cat-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.cat-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.cat-name {
+  font-size: 25rpx;
+  color: var(--text-primary);
+}
+
+.cat-value {
+  font-size: 25rpx;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.cat-pct {
+  font-size: 22rpx;
+  color: var(--text-muted);
+  margin-left: 12rpx;
+}
+
+/* —— 渠道 —— */
+.list-card {
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 1rpx solid var(--hairline-soft);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.source-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding: 24rpx 28rpx;
+}
+
+.source-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.source-name {
+  font-size: 26rpx;
+  color: var(--text-primary);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.source-meta {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 21rpx;
+  color: var(--text-muted);
+}
+
+.source-value {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: var(--text-strong);
+  flex-shrink: 0;
+}
+
+/* —— 徽标 —— */
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 28rpx;
+}
+
+/* —— 空状态补充 —— */
+.empty-note {
+  display: block;
+  margin-top: 14rpx;
+  font-size: 21rpx;
+  color: var(--text-muted);
+}
+
+/* —— 分享 —— */
+.share-btn {
+  margin-top: 36rpx;
+  height: 84rpx;
+  line-height: 82rpx;
+  text-align: center;
+  border-radius: 999rpx;
+  border: 1rpx solid var(--hairline);
+  font-size: 25rpx;
+  color: var(--text-primary);
+}
+
+.reestimate-btn {
+  margin-top: 20rpx;
+  height: 76rpx;
+  line-height: 74rpx;
+  text-align: center;
+  border-radius: 999rpx;
+  border: 1rpx solid var(--hairline);
+  font-size: 23rpx;
+  color: var(--text-secondary);
+}
+/* —— gamify 覆盖：复盘（总额卡升级为主视觉） —— */
+.card.total-card {
+  background: radial-gradient(circle at 22% -18%, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0) 48%),
+    linear-gradient(155deg, #ff8f5a 0%, #ff6b2c 46%, #ef4f12 100%);
+  border: none;
+  border-bottom: 12rpx solid #c33f0c;
+  border-radius: 48rpx;
+  box-shadow: none;
+}
+
+.total-card .stat-label,
+.total-card .total-unit,
+.total-card .meta-line {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.total-card .total-value {
+  color: #fff;
+  font-weight: 900;
+}
+
+.total-card .total-delta {
+  color: #ffe066;
+  font-weight: 800;
+}
+
+.total-card .thin-track {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.total-card .thin-fill {
+  background: #ffe066;
+}
+
+.bar-track {
+  border-radius: 12rpx 12rpx 0 0;
+  background: #f4f1ea;
+}
+
+.bar-fill {
+  border-radius: 12rpx 12rpx 0 0;
+}
+
+.bar-today {
+  background: #ff6b2c;
+}
+
+.bar-normal {
+  background: #ffb899;
+}
+
+.bar-val,
+.bar-label {
+  font-weight: 800;
+}
+
+.chart-title,
+.cat-name,
+.source-name {
+  font-weight: 800;
+  color: var(--text-strong);
+}
+
+.cat-value,
+.source-value,
+.total-value {
+  font-weight: 900;
+}
+
+.share-btn {
+  background: #ff6b2c;
+  color: #fff;
+  border: none;
+  border-bottom: 8rpx solid #cc420d;
+  border-radius: 30rpx;
+  font-weight: 900;
+  box-shadow: none;
+  transition: transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.share-btn:active {
+  transform: translateY(6rpx);
+}
+
+.reestimate-btn {
+  border: 3rpx solid var(--hairline);
+  border-radius: 30rpx;
+  box-shadow: 0 6rpx 0 var(--hairline);
+  font-weight: 800;
+}

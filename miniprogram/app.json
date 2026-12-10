@@ -1,0 +1,60 @@
+{
+    "pages":  [
+                  "pages/today/index",
+                  "pages/guides/index",
+                  "pages/sources/index",
+                  "pages/stats/index",
+                  "pages/mine/index",
+                  "pages/detail/index"
+              ],
+    "window":  {
+                   "backgroundTextStyle":  "dark",
+                   "navigationBarBackgroundColor":  "#FAF9F6",
+                   "navigationBarTitleText":  "拾贝雷达",
+                   "navigationBarTextStyle":  "black",
+                   "backgroundColor":  "#FAF9F6",
+                   "backgroundColorTop":  "#FFF0E8",
+                   "backgroundColorBottom":  "#FAF9F6"
+               },
+    "tabBar":  {
+                   "color":  "#8C8478",
+                   "selectedColor":  "#D84E14",
+                   "backgroundColor":  "#FFFFFF",
+                   "borderStyle":  "white",
+                   "list":  [
+                                {
+                                    "pagePath":  "pages/today/index",
+                                    "text":  "今日",
+                                    "iconPath":  "assets/tab/today.png",
+                                    "selectedIconPath":  "assets/tab/today-active.png"
+                                },
+                                {
+                                    "pagePath":  "pages/guides/index",
+                                    "text":  "教程",
+                                    "iconPath":  "assets/tab/guides.png",
+                                    "selectedIconPath":  "assets/tab/guides-active.png"
+                                },
+                                {
+                                    "pagePath":  "pages/sources/index",
+                                    "text":  "渠道",
+                                    "iconPath":  "assets/tab/channels.png",
+                                    "selectedIconPath":  "assets/tab/channels-active.png"
+                                },
+                                {
+                                    "pagePath":  "pages/stats/index",
+                                    "text":  "复盘",
+                                    "iconPath":  "assets/tab/stats.png",
+                                    "selectedIconPath":  "assets/tab/stats-active.png"
+                                },
+                                {
+                                    "pagePath":  "pages/mine/index",
+                                    "text":  "我的",
+                                    "iconPath":  "assets/tab/mine.png",
+                                    "selectedIconPath":  "assets/tab/mine-active.png"
+                                }
+                            ]
+               },
+    "style":  "v2",
+    "lazyCodeLoading":  "requiredComponents",
+    "sitemapLocation":  "sitemap.json"
+}

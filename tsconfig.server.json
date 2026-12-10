@@ -1,0 +1,28 @@
+/**
+ * 生产构建配置（仅服务端）
+ *
+ * 为什么用 tsc 而不是 esbuild 打包：
+ * 本机环境下 esbuild 的原生二进制写盘被安全软件拦截（连系统临时目录都写不进去），
+ * 而 tsc 是纯 Node 工具链，可以正常产出。
+ *
+ * 输出 CommonJS 到 dist-server/：根 package.json 是 "type": "module"，
+ * 因此构建脚本会在 dist-server/ 里补一个 {"type":"commonjs"} 的 package.json，
+ * 让 Node 按 CJS 解析这些文件。
+ */
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "lib": ["ES2022", "DOM"],
+    "types": ["node"],
+    "outDir": "dist-server",
+    "rootDir": ".",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "noEmit": false,
+    "sourceMap": true,
+    "removeComments": false
+  },
+  "include": ["server.ts", "server/**/*.ts", "src/types/**/*.ts", "src/data/**/*.ts"]
+}

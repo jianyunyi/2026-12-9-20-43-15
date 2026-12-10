@@ -1,0 +1,8 @@
+{
+  "name": "拾贝雷达",
+  "description": "基于 freebie-radar 渠道聚合的每日羊毛领取与实操教程微信小程序 UI 设计原型",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

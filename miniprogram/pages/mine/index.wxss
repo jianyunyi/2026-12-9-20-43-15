@@ -1,0 +1,349 @@
+/* ============================================================
+   我的 · 生活方式极简
+   ============================================================ */
+
+/* —— 账本金额：最大字重，留白承载 —— */
+.ledger {
+  padding: 8rpx 0 0;
+}
+
+.ledger-amount {
+  font-size: 96rpx;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--text-strong);
+}
+
+.ledger-unit {
+  font-size: 40rpx;
+  font-weight: 500;
+  margin-right: 8rpx;
+  color: var(--text-muted);
+}
+
+.ledger-band {
+  margin-top: 40rpx;
+  padding: 28rpx 0;
+  border-top: 1rpx solid var(--hairline);
+  border-bottom: 1rpx solid var(--hairline);
+}
+
+/* —— 同步 —— */
+.sync-desc {
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.sync-btn {
+  margin-top: 32rpx;
+}
+
+.code-preview {
+  margin-top: 22rpx;
+  padding: 22rpx 24rpx;
+  border-radius: var(--r-xs);
+  background: var(--surface-oat);
+  font-size: 20rpx;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  word-break: break-all;
+  max-height: 200rpx;
+  overflow: hidden;
+}
+
+.sync-divider {
+  position: relative;
+  margin: 44rpx 0 28rpx;
+  text-align: center;
+}
+
+.sync-divider::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1rpx;
+  background: var(--hairline);
+}
+
+.sync-divider-text {
+  position: relative;
+  padding: 0 20rpx;
+  background: var(--canvas);
+  font-size: 21rpx;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+.import-textarea {
+  width: 100%;
+  height: 180rpx;
+  padding: 22rpx 24rpx;
+  border-radius: var(--r-xs);
+  background: var(--surface-oat);
+  border: 1rpx solid transparent;
+  font-size: 22rpx;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.import-error {
+  margin-top: 16rpx;
+  font-size: 22rpx;
+  color: var(--rose-ink);
+}
+
+.restore-btn {
+  margin-top: 24rpx;
+  height: 84rpx;
+  line-height: 82rpx;
+  text-align: center;
+  border-radius: 999rpx;
+  border: 1rpx solid var(--hairline);
+  font-size: 25rpx;
+  color: var(--text-primary);
+}
+
+/* —— 已领取 —— */
+.claimed-list {
+  border-top: 1rpx solid var(--hairline);
+}
+
+.claimed-row {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 30rpx 0;
+}
+
+.claimed-sep {
+  border-top: 1rpx solid var(--hairline-soft);
+}
+
+.claimed-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.claimed-name {
+  font-size: 27rpx;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-strong);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.claimed-meta {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 21rpx;
+  color: var(--text-muted);
+}
+
+.claimed-arrow {
+  font-size: 30rpx;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+/* —— gamify 覆盖：我的 —— */
+.ledger-band {
+  background: linear-gradient(135deg, #ff7a3d 0%, #ff5a1f 100%);
+  border-radius: 40rpx;
+  border-bottom: 12rpx solid #cc420d;
+  color: #fff;
+  box-shadow: none;
+}
+
+.ledger-amount,
+.ledger-unit {
+  color: #fff;
+  font-weight: 900;
+}
+
+.stat-value,
+.ledger-amount {
+  font-weight: 900;
+  color: var(--text-strong);
+}
+
+.stat-label {
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.claimed-list {
+  border: 4rpx solid var(--hairline);
+  border-radius: 40rpx;
+  box-shadow: 0 8rpx 0 var(--hairline);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.claimed-row {
+  padding: 26rpx 28rpx;
+}
+
+.claimed-name {
+  font-weight: 800;
+  color: var(--text-strong);
+}
+
+.claimed-meta {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.sync-btn,
+.restore-btn,
+.btn-primary {
+  border-radius: 30rpx;
+  border-bottom: 8rpx solid rgba(0, 0, 0, 0.18);
+  font-weight: 900;
+  transition: transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1), border-bottom-width 150ms;
+}
+
+.sync-btn:active,
+.restore-btn:active,
+.btn-primary:active {
+  transform: translateY(4rpx);
+  border-bottom-width: 3rpx;
+}
+
+.code-preview,
+.import-textarea,
+.rule-input {
+  border: 3rpx solid var(--hairline);
+  border-radius: 24rpx;
+  box-shadow: 0 5rpx 0 var(--hairline);
+}
+
+/* —— 微信登录 / 个人资料卡 —— */
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 24rpx 26rpx;
+  margin-bottom: 24rpx;
+}
+
+.profile-avatar-btn {
+  position: relative;
+  width: 96rpx;
+  height: 96rpx;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.profile-avatar-btn::after {
+  border: none;
+}
+
+.profile-avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  border: 4rpx solid var(--hairline);
+  box-sizing: border-box;
+  display: block;
+}
+
+.profile-avatar-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--warm-soft);
+  color: var(--mist-ink);
+  font-size: 36rpx;
+  font-weight: 900;
+}
+
+.profile-avatar-guest {
+  background: #f2f0eb;
+  color: var(--text-muted);
+  border-color: #e6e2da;
+}
+
+.profile-avatar-edit {
+  position: absolute;
+  right: -4rpx;
+  bottom: -4rpx;
+  width: 34rpx;
+  height: 34rpx;
+  border-radius: 50%;
+  background: #ff6b2c;
+  color: #fff;
+  font-size: 18rpx;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3rpx solid #fff;
+}
+
+.profile-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.profile-name {
+  font-size: 30rpx;
+  font-weight: 900;
+  color: var(--text-strong);
+}
+
+.profile-name-input {
+  font-size: 30rpx;
+  font-weight: 900;
+  color: var(--text-strong);
+  min-height: 40rpx;
+}
+
+.profile-name-ph {
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.profile-meta {
+  font-size: 21rpx;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.profile-action {
+  flex-shrink: 0;
+  height: 64rpx;
+  line-height: 64rpx;
+  padding: 0 26rpx;
+  border-radius: 999rpx;
+  border: 3rpx solid var(--hairline);
+  font-size: 23rpx;
+  font-weight: 800;
+  color: var(--text-secondary);
+  background: #fff;
+}
+
+.profile-action-primary {
+  background: #ff6b2c;
+  border-color: #cc420d;
+  border-bottom-width: 6rpx;
+  color: #fff;
+}
+
+.profile-action-primary:active {
+  transform: translateY(4rpx);
+  border-bottom-width: 2rpx;
+}

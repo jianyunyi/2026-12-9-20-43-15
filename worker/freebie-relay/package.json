@@ -1,0 +1,17 @@
+{
+  "name": "freebie-relay",
+  "private": true,
+  "version": "1.0.0",
+  "description": "拾贝雷达的 Cloudflare 中转 Worker：抓取国内直连不了的源",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250109.0",
+    "typescript": "^5.7.0",
+    "wrangler": "^3.99.0"
+  }
+}

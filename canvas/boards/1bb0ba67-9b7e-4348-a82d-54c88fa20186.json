@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "nodes": [
+    {
+      "id": "document-1c7bd25b",
+      "type": "document",
+      "position": {
+        "x": 96,
+        "y": 96
+      },
+      "data": {
+        "documentId": "708c2490-bfa8-488f-b936-bae847e1e074"
+      },
+      "title": "拾贝雷达｜项目进度与优化评估"
+    }
+  ],
+  "edges": [],
+  "id": "1bb0ba67-9b7e-4348-a82d-54c88fa20186"
+}

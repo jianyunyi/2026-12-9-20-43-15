@@ -1,0 +1,197 @@
+<view class="page-veil"></view>
+
+<view class="page-wrap">
+  <view class="page-content">
+    <!-- ============ 1. HUD ============ -->
+    <view class="g-hud anim-fade">
+      <view class="g-pill">
+        <view class="g-pill-dot"></view>
+        <text>拾贝雷达</text>
+      </view>
+      <view class="g-hud-right">
+        <view class="g-pill g-pill-warm">已领 {{displayClaimed}}</view>
+        <view class="g-pill g-pill-gold">¥{{displaySaved}}</view>
+      </view>
+    </view>
+
+    <!-- ============ 2. 英雄卡 ============ -->
+    <view class="g-hero anim-rise" style="--i: 1">
+      <view class="g-hero-text">
+        <text class="g-hero-eyebrow">今日雷达 · {{totalCount}} 条新线索</text>
+        <text class="g-hero-title">开扫今日羊毛</text>
+        <text class="g-hero-sub" wx:if="{{expiringItems.length > 0}}">{{expiringItems.length}} 条 24 小时内截止，先抢临期</text>
+        <text class="g-hero-sub" wx:else>全部长期有效，按价值排序慢慢领</text>
+      </view>
+      <view class="g-hero-track">
+        <view class="g-hero-fill" style="width: {{claimPct}}%"></view>
+      </view>
+      <view class="g-btn" bindtap="onHeroRefresh">
+        {{refreshing ? '同步中…' : '开始今日扫货 · 还剩 ' + (totalCount - claimedCount) + ' 条'}}
+      </view>
+    </view>
+
+    <!-- 离线数据提示 -->
+    <view class="offline-strip anim-rise" wx:if="{{isOffline}}">
+      <view class="offline-dot"></view>
+      <text class="offline-text">{{backendConfigured ? '当前展示离线样例数据，下拉可重试连接' : '后端地址未配置，当前仅展示离线样例'}}</text>
+    </view>
+
+
+    <!-- ============ 3. 临期专区 ============ -->
+    <view class="urgent-card anim-rise d2" wx:if="{{expiringItems.length > 0 && !query}}">
+      <view class="urgent-head">
+        <view class="urgent-head-left">
+          <view class="warn-dot"></view>
+          <text class="urgent-head-title">24 小时内截止</text>
+        </view>
+        <view class="pin-btn {{pinExpiringFirst ? 'pin-active' : ''}}" bindtap="onTogglePinExpiring">
+          {{pinExpiringFirst ? '已置顶' : '置顶'}}
+        </view>
+      </view>
+
+      <view
+        wx:for="{{expiringItems}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onOpenDetail"
+        class="urgent-row {{index > 0 ? 'row-sep' : ''}}"
+      >
+        <view class="urgent-info">
+          <view class="urgent-name">{{item.title}}</view>
+          <text class="urgent-meta">{{item.countdownLabel}} · {{item.sourceName}}</text>
+        </view>
+        <text class="urgent-value num-mono">{{item.valueLabel}}</text>
+      </view>
+    </view>
+
+    <!-- ============ 4. 搜索 ============ -->
+    <view class="search-wrap anim-rise d2">
+      <text class="search-icon">⌕</text>
+      <input
+        class="search-input"
+        placeholder="搜索 AI 额度、Epic、Cloudflare…"
+        value="{{query}}"
+        bindinput="onSearchInput"
+        bindfocus="onSearchFocus"
+        bindblur="onSearchBlur"
+        bindconfirm="onConfirmSearch"
+        confirm-type="search"
+      />
+      <text wx:if="{{query}}" class="search-clear" bindtap="onClearSearch">✕</text>
+    </view>
+
+    <!-- 搜索建议：热门 + 历史 -->
+    <view class="sp-panel anim-fade" wx:if="{{searchFocus && !query}}">
+      <view class="sp-group" wx:if="{{hotKeywords.length > 0}}">
+        <text class="sp-label">热门</text>
+        <view class="sp-chips">
+          <view
+            class="sp-chip sp-chip-hot"
+            wx:for="{{hotKeywords}}"
+            wx:key="*this"
+            data-kw="{{item}}"
+            bindtap="onPickKeyword"
+          >{{item}}</view>
+        </view>
+      </view>
+
+      <view class="sp-group sp-group-line" wx:if="{{searchHistory.length > 0}}">
+        <view class="sp-label-row">
+          <text class="sp-label">最近搜索</text>
+          <text class="sp-clear-btn" bindtap="onClearHistory">清空</text>
+        </view>
+        <view class="sp-chips">
+          <view
+            class="sp-chip sp-chip-his"
+            wx:for="{{searchHistory}}"
+            wx:key="*this"
+            data-kw="{{item}}"
+            bindtap="onPickKeyword"
+          >{{item}}<text class="sp-x" data-kw="{{item}}" catchtap="onRemoveHistory">×</text></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ============ 5. 分类（纯文字，选中才加下划线） ============ -->
+    <scroll-view scroll-x class="cat-scroll anim-rise d3" show-scrollbar="{{false}}" enhanced="{{true}}">
+      <view class="cat-row">
+        <view
+          wx:for="{{categories}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="onSelectCategory"
+          class="cat-tab {{selectedCategory === item.id ? 'cat-tab-active' : ''}}"
+        >
+          {{item.label}}
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- ============ 6. 结果计数与筛选 ============ -->
+    <view class="filter-meta anim-rise d3">
+      <text class="filter-count num-mono">{{filteredItems.length}} 条</text>
+      <view class="filter-actions">
+        <view
+          wx:if="{{hasSubscribeRules}}"
+          class="filter-chip {{subscribedOnly ? 'filter-chip-active' : ''}}"
+          bindtap="onToggleSubscribedOnly"
+        >
+          订阅
+        </view>
+        <view
+          class="filter-chip {{directFreeOnly ? 'filter-chip-active' : ''}}"
+          bindtap="onToggleDirectFree"
+        >
+          直接免费
+        </view>
+      </view>
+    </view>
+
+    <view class="blocked-strip anim-rise d3" wx:if="{{blockedCount > 0}}" bindtap="onOpenKeywordRules">
+      <text class="blocked-text">已按屏蔽词过滤 {{blockedCount}} 条</text>
+      <text class="blocked-link">管理</text>
+    </view>
+
+    <!-- ============ 7. 线索列表 ============ -->
+    <view class="feed-list" wx:if="{{filteredItems.length > 0}}">
+      <view
+        wx:for="{{filteredItems}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        style="--i: {{index < 8 ? index : 8}}"
+        bindtap="onOpenDetail"
+        class="feed-row anim-stagger {{index > 0 ? 'feed-sep' : ''}} {{item.isDemoted ? 'feed-demoted' : ''}}"
+      >
+        <view class="feed-line1">
+          <text class="feed-meta">{{item.categoryLabel}} · {{item.sourceName}} · {{item.dataOriginLabel}}</text>
+          <text class="feed-value num-mono">{{item.valueLabel}}</text>
+        </view>
+
+        <view class="feed-title {{item.isClaimed || item.isDemoted ? 'feed-title-muted' : ''}}">{{item.title}}</view>
+        <view class="feed-summary">{{item.summary}}</view>
+
+        <view class="feed-line2">
+          <view class="feed-tags">
+            <text class="pill {{item.obtain === 'free' && !item.isDemoted ? 'pill-mist' : 'pill-muted'}}">{{item.obtainLabel}}</text>
+            <text wx:if="{{item.isUrgent}}" class="pill pill-warm num-mono">{{item.countdownLabel}}</text>
+            <text wx:if="{{item.matchedKeyword && !item.isDemoted}}" class="feed-hit">命中「{{item.matchedKeyword}}」</text>
+          </view>
+
+          <text wx:if="{{item.isClaimed}}" class="feed-cta feed-cta-done">已领取 ✓</text>
+          <text wx:elif="{{item.isDemoted}}" class="feed-cta feed-cta-warn">可能失效 · 去核实</text>
+          <text wx:else class="feed-cta">{{item.steps.length}} 步教程 ›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- ============ 8. 空状态 ============ -->
+    <view class="card empty-box anim-fade" wx:else>
+      <view class="empty-mark"></view>
+      <text class="empty-title">当前筛选条件下没有线索</text>
+      <text class="empty-desc">可能是关键词过严，或关闭了部分数据源</text>
+      <view class="empty-action" bindtap="onResetFilters">恢复默认</view>
+    </view>
+  </view>
+</view>
+
+

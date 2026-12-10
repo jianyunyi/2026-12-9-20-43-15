@@ -1,0 +1,17 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+data/
+
+# Cloudflare Worker 本地密钥
+.dev.vars
+.wrangler/
+
+# 生图工具输出产物
+dsh-image-gen/

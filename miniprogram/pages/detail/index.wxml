@@ -1,0 +1,192 @@
+<view class="page-veil"></view>
+
+<view class="page-wrap detail-state" wx:if="{{itemLoading && !item}}">
+  <view class="page-content state-box">
+    <view class="state-mark"></view>
+    <text class="empty-title">正在加载线索</text>
+    <text class="empty-desc">正在从雷达源核对这条内容，请稍候。</text>
+  </view>
+</view>
+
+<view class="page-wrap detail-state" wx:if="{{itemMissing}}">
+  <view class="page-content state-box">
+    <view class="state-mark state-mark-warm"></view>
+    <text class="empty-title">线索不存在或已下架</text>
+    <text class="empty-desc">这条链接可能已经过期、被移除，或暂时无法从当前数据源找到。</text>
+    <view class="empty-action" bindtap="onBackToList">返回今日雷达</view>
+  </view>
+</view>
+
+<view class="page-wrap detail-wrap" wx:if="{{item}}">
+  <view class="page-content">
+    <!-- ============ 头部 ============ -->
+    <view class="detail-head anim-fade">
+      <text class="page-head-eyebrow">{{item.categoryLabel}} · {{item.sourceName}} · {{item.dataOriginLabel}}</text>
+      <text class="detail-title">{{item.title}}</text>
+      <text class="detail-summary">{{item.summary}}</text>
+
+      <view class="head-actions">
+        <view class="head-action {{isBookmarked ? 'head-action-on' : ''}}" bindtap="onToggleBookmark">
+          {{isBookmarked ? '已收藏' : '收藏教程'}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 事实行 -->
+    <view class="facts-band anim-rise d1">
+      <view class="fact-col">
+        <text class="stat-label">预估价值</text>
+        <text class="fact-val num-mono">{{item.valueLabel}}</text>
+      </view>
+      <view class="fact-col">
+        <text class="stat-label">有效窗口</text>
+        <text class="fact-val">{{countdownLabel || item.expiryText}}</text>
+      </view>
+      <view class="fact-col">
+        <text class="stat-label">实测可用</text>
+        <text class="fact-val num-mono">{{feedback.validCount}} 人</text>
+      </view>
+    </view>
+
+    <!-- 提示条 -->
+    <view class="notice notice-warm anim-rise d1" wx:if="{{feedback.isLikelyExpired}}">
+      <text>已有 {{feedback.expiredCount}} 人反馈可能失效，建议先确认官网余量。</text>
+    </view>
+
+    <view class="notice notice-warm anim-rise d1" wx:elif="{{countdownLabel}}">
+      <view class="warn-dot"></view>
+      <text>临期提醒</text>
+      <text class="notice-val num-mono">{{countdownLabel}}</text>
+    </view>
+
+    <!-- ============ 外链中转 ============ -->
+    <view class="transfer-entry anim-rise d2" bindtap="onOpenTransferSheet">
+      <view class="transfer-left">
+        <view class="transfer-title">微信外链中转</view>
+        <view class="meta-line">一键复制直达链接，生成浏览器打开指引</view>
+      </view>
+      <text class="transfer-arrow">打开 ›</text>
+    </view>
+
+    <!-- ============ 分步实操 ============ -->
+    <view class="section-head">
+      <text class="section-title">分步实操</text>
+      <text class="section-hint num-mono">{{doneCount}} / {{item.steps.length}}</text>
+    </view>
+
+    <view class="thin-track">
+      <view class="thin-fill" style="width: {{stepPct}}%"></view>
+    </view>
+
+    <view class="select-all-wrap">
+      <view class="select-all-btn {{allStepsDone ? 'select-all-done' : 'select-all-active'}}" bindtap="onToggleAllSteps">
+        {{allStepsDone ? '清空勾选' : '一键全选'}}
+      </view>
+    </view>
+
+    <view class="step-list">
+      <view
+        wx:for="{{stepsWithState}}"
+        wx:key="id"
+        style="--i: {{index < 8 ? index : 8}}"
+        class="step-item anim-stagger {{index > 0 ? 'step-sep' : ''}}"
+      >
+        <view class="step-main" data-stepid="{{item.id}}" bindtap="onToggleStep">
+          <view class="step-num {{item.checked ? 'step-done' : ''}}">{{item.checked ? '✓' : item.num}}</view>
+          <view class="step-body">
+            <view class="step-title {{item.checked ? 'step-title-done' : ''}}">{{item.title}}</view>
+            <view class="step-desc">{{item.detail}}</view>
+          </view>
+        </view>
+        <view class="copy-bar" wx:if="{{item.copyValue}}">
+          <text class="copy-code">{{item.copyValue}}</text>
+          <view class="copy-btn" data-value="{{item.copyValue}}" data-label="{{item.copyLabel}}" bindtap="onCopyValue">
+            {{item.copyLabel || '复制'}}
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ============ 避坑提醒 ============ -->
+    <view class="section-head" wx:if="{{item.precautions.length > 0}}">
+      <text class="section-title">避坑提醒</text>
+    </view>
+    <view class="warn-list" wx:if="{{item.precautions.length > 0}}">
+      <view wx:for="{{item.precautions}}" wx:key="*this" class="warn-line">
+        <text class="warn-idx num-mono">{{index + 1}}</text>
+        <text class="warn-text">{{item}}</text>
+      </view>
+    </view>
+
+    <!-- ============ 实效投票 ============ -->
+    <view class="section-head">
+      <text class="section-title">还有效吗</text>
+      <text class="section-hint num-mono">有效率 {{feedback.validPct}}%</text>
+    </view>
+
+    <view class="vote-actions">
+      <view class="vote-btn {{userVote === 'valid' ? 'vote-valid-active' : ''}}" data-vote="valid" bindtap="onVote">
+        实测有效 ({{feedback.validCount}})
+      </view>
+      <view class="vote-btn {{userVote === 'expired' ? 'vote-expired-active' : ''}}" data-vote="expired" bindtap="onVote">
+        已失效 ({{feedback.expiredCount}})
+      </view>
+    </view>
+
+    <view class="vote-note">失效反馈 ≥ 30% 时自动降权</view>
+  </view>
+</view>
+
+<!-- ============ 完成引导条 ============ -->
+<view class="nudge-wrap" wx:if="{{showClaimNudge}}">
+  <view class="nudge-bar">
+    <view class="nudge-text">
+      <view class="nudge-title">全部 {{item.steps.length}} 步已完成</view>
+      <view class="nudge-sub num-mono">省下 ¥{{item.estimatedYuan}}</view>
+    </view>
+    <view class="nudge-btn" bindtap="onToggleClaim">记入账本</view>
+    <view class="nudge-close" bindtap="onDismissNudge">✕</view>
+  </view>
+</view>
+
+<!-- ============ 吸底操作栏 ============ -->
+<view class="sticky-cta" wx:if="{{item}}">
+  <view class="btn-secondary cta-copy" bindtap="onOpenTransferSheet">外链中转</view>
+  <view class="btn-primary cta-claim" bindtap="onToggleClaim">
+    {{isClaimed ? '已完成领取' : '标记已领取'}}
+  </view>
+</view>
+
+<!-- ============ 外链中转抽屉 ============ -->
+<view class="sheet-mask" wx:if="{{transferSheetOpen}}" bindtap="onCloseTransferSheet">
+  <view class="sheet-body" catchtap="noop">
+    <view class="sheet-handle"></view>
+    <view class="sheet-head">
+      <view class="sheet-head-text">
+        <text class="sheet-kicker">链接已自动复制</text>
+        <view class="sheet-title">30 秒在浏览器打开</view>
+      </view>
+      <view class="sheet-close" bindtap="onCloseTransferSheet">✕</view>
+    </view>
+
+    <view class="guide-steps">
+      <view class="guide-line">
+        <text class="guide-idx num-mono">01</text>
+        <text class="guide-copy">直达链接已写入剪贴板，也可复制口令发给「文件传输助手」。</text>
+      </view>
+      <view class="guide-line">
+        <text class="guide-idx num-mono">02</text>
+        <text class="guide-copy">切回手机桌面，打开 Safari / Chrome 或对应官方 App。</text>
+      </view>
+      <view class="guide-line">
+        <text class="guide-idx num-mono">03</text>
+        <text class="guide-copy">粘贴到地址栏直达领取页，完成后返回本页记入账本。</text>
+      </view>
+    </view>
+
+    <view class="sheet-actions">
+      <view class="btn-secondary sheet-btn" bindtap="onCopyCommandCard">复制口令卡片</view>
+      <view class="btn-primary sheet-btn" bindtap="onCopyEntry">再次复制链接</view>
+    </view>
+  </view>
+</view>

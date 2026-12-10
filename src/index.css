@@ -1,0 +1,467 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: "Noto Sans SC", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+    /* Accent tokens (default: 多巴胺橘 tangerine — 游戏化闯关) */
+    --accent: #ff6b2c;
+    --accent-hover: #ef4f12;
+    --accent-soft: #fff0e8;
+    --accent-soft-dark: rgba(255, 107, 44, 0.18);
+    --accent-text: #d84e14;
+    --accent-text-dark: #ffa374;
+  }
+
+  [data-accent="vermilion"] {
+    --accent: #DC4E1C;
+    --accent-hover: #C24115;
+    --accent-soft: #FDF0EB;
+    --accent-soft-dark: rgba(220, 78, 28, 0.16);
+    --accent-text: #C24115;
+    --accent-text-dark: #FB923C;
+  }
+
+  [data-accent="cobalt"] {
+    --accent: #1D4ED8;
+    --accent-hover: #1E40AF;
+    --accent-soft: #EEF4FF;
+    --accent-soft-dark: rgba(29, 78, 216, 0.18);
+    --accent-text: #1E40AF;
+    --accent-text-dark: #60A5FA;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Optical compensation for light text on dark surfaces */
+  .dark body {
+    letter-spacing: 0.01em;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.accent-bg {
+  background-color: var(--accent);
+}
+.accent-bg:hover {
+  background-color: var(--accent-hover);
+}
+.accent-text {
+  color: var(--accent-text);
+}
+.dark .accent-text {
+  color: var(--accent-text-dark);
+}
+.accent-soft-bg {
+  background-color: var(--accent-soft);
+}
+.dark .accent-soft-bg {
+  background-color: var(--accent-soft-dark);
+}
+.accent-border {
+  border-color: var(--accent);
+}
+
+/* Tactile press feedback (compositor-only, <=160ms) */
+.btn-tactile {
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+.btn-tactile:active {
+  transform: scale(0.98);
+}
+
+/* Compositor-only screen transition inside Mini Program viewport */
+@keyframes mpViewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-mp-enter {
+  animation: mpViewEnter 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+
+/* ============================================================
+   拾贝雷达 · 生活方式极简设计系统（与微信原生 app.wxss 同源）
+   奶白 / 燕麦 / 浅灰 / 雾蓝，柔和漫射光，大量留白，极少硬阴影
+   ============================================================ */
+
+@layer base {
+  .mp-root {
+    --mist-50: #fff0e8;
+    --mist-100: #ffe4d6;
+    --mist-300: #ffb899;
+    --mist-500: #ff6b2c;
+    --mist-700: #ef4f12;
+    --mist-ink: #d84e14;
+
+    --canvas: #faf9f6;
+    --canvas-warm: #f2f0eb;
+    --surface: #ffffff;
+    --surface-oat: #f2f0eb;
+    --oat-deep: #e6e2da;
+
+    --ink-strong: #24211e;
+    --ink-primary: #2b2723;
+    --ink-secondary: #615b53;
+    --ink-muted: #989085;
+
+    --hairline: #e6e2da;
+    --hairline-soft: #efece6;
+
+    --warm-ink: #d84e14;
+    --warm-soft: #fff0e8;
+
+    --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  }
+
+  .dark .mp-root {
+    --canvas: #14151a;
+    --canvas-warm: #191a20;
+    --surface: #1b1c22;
+    --surface-oat: #202128;
+    --oat-deep: #35363d;
+
+    --ink-strong: #f2f0ec;
+    --ink-primary: #ddd9d2;
+    --ink-secondary: #9c9892;
+    --ink-muted: #6f6b66;
+
+    --hairline: rgba(255, 255, 255, 0.09);
+    --hairline-soft: rgba(255, 255, 255, 0.055);
+
+    --mist-50: rgba(110, 140, 163, 0.12);
+    --mist-ink: #a9c2d4;
+    --warm-soft: rgba(138, 106, 62, 0.16);
+    --warm-ink: #c8a878;
+  }
+}
+
+/* —— 极淡雾光 —— */
+.mp-veil {
+  background-image: linear-gradient(180deg, #fff4ec 0%, rgba(255, 244, 236, 0) 100%);
+}
+
+.dark .mp-veil {
+  background-image: linear-gradient(180deg, rgba(110, 140, 163, 0.1) 0%, transparent 100%);
+}
+
+/* —— 阴影：几乎不可察觉 —— */
+.mp-shadow-soft {
+  box-shadow: 0 1px 2px rgba(60, 56, 50, 0.03), 0 10px 30px -18px rgba(60, 56, 50, 0.16);
+}
+
+/* —— 动效：缓慢柔和，无弹性 —— */
+@keyframes mp-quiet-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes mp-quiet-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mp-soft-breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.42;
+  }
+}
+
+@keyframes mp-slide-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.mp-rise {
+  animation: mp-quiet-rise 520ms var(--ease-soft) both;
+}
+
+.mp-fade {
+  animation: mp-quiet-fade 520ms var(--ease-soft) both;
+}
+
+.mp-stagger {
+  animation: mp-quiet-rise 460ms var(--ease-soft) both;
+  animation-delay: calc(var(--i, 0) * 34ms);
+}
+
+.mp-d1 { animation-delay: 60ms; }
+.mp-d2 { animation-delay: 120ms; }
+.mp-d3 { animation-delay: 180ms; }
+.mp-d4 { animation-delay: 240ms; }
+
+.mp-breathe {
+  animation: mp-soft-breathe 2.6s var(--ease-soft) infinite;
+}
+
+.mp-slide-up {
+  animation: mp-slide-up 460ms var(--ease-soft) both;
+}
+
+/* 按压：极轻微 */
+.mp-press {
+  transition: transform 160ms var(--ease-soft), color 280ms var(--ease-soft),
+    border-color 280ms var(--ease-soft), background-color 280ms var(--ease-soft),
+    opacity 160ms linear;
+}
+.mp-press:active {
+  transform: scale(0.985);
+  opacity: 0.9;
+}
+
+
+
+/* ============================================================
+   拾贝雷达 · 多巴胺闯关设计系统（与 ScreenBench gamify 同源）
+   暖象牙底 + 2px 描边 + 4~5px 实体厚底阴影 + 高饱和橘/金/薄荷/紫
+   ============================================================ */
+
+.g-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid #e6e2da;
+  box-shadow: 0 3px 0 #e6e2da;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #24211e;
+  font-variant-numeric: tabular-nums;
+}
+
+.g-hero {
+  position: relative;
+  border-radius: 24px;
+  padding: 18px 16px 16px;
+  background: linear-gradient(135deg, #ff7a3d 0%, #ff5a1f 100%);
+  color: #fff;
+  border-bottom: 6px solid #cc420d;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.g-btn {
+  height: 46px;
+  width: 100%;
+  border-radius: 15px;
+  background: #ffffff;
+  color: #d84e14;
+  border-bottom: 4px solid #f0d7cc;
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), border-bottom-width 0.15s;
+}
+
+.g-btn:active {
+  transform: translateY(3px);
+  border-bottom-width: 1px;
+}
+
+.g-btn-orange { background: #ff6b2c; color: #fff; border-bottom-color: #cc420d; }
+.g-btn-mint { background: #18b87e; color: #fff; border-bottom-color: #0e8a5d; }
+
+.g-tile {
+  position: relative;
+  border-radius: 22px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 142px;
+  text-align: left;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.g-tile:active { transform: translateY(3px); }
+
+.g-tile-gold { background: #ffca28; color: #24211e; border-bottom: 5px solid #d49a00; }
+.g-tile-orange { background: #ff6b2c; color: #fff; border-bottom: 5px solid #cc420d; }
+.g-tile-mint { background: #18b87e; color: #fff; border-bottom: 5px solid #0e8a5d; }
+.g-tile-violet { background: #7c5cff; color: #fff; border-bottom: 5px solid #5738d6; }
+.g-tile-lock { background: #ffffff; color: #8c8478; border: 2px solid #e6e2da; border-bottom: 5px solid #d6d0c4; }
+
+.g-tile-tag {
+  align-self: flex-start;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+  font-size: 10.5px;
+  font-weight: 800;
+}
+
+.g-tile-lock .g-tile-tag { background: #f2f0eb; color: #8c8478; }
+
+.g-card {
+  background: #ffffff;
+  border: 2px solid #e6e2da;
+  border-radius: 20px;
+  box-shadow: 0 4px 0 #e6e2da;
+}
+
+.g-dock {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin: 0 14px 14px;
+  padding: 8px;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 2px solid #e6e2da;
+  box-shadow: 0 5px 0 #e6e2da;
+}
+
+.g-tab {
+  height: 44px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #8c8478;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: pointer;
+}
+
+.g-tab-on { background: #fff0e8; color: #d84e14; }
+
+.g-price {
+  font-variant-numeric: tabular-nums;
+  font-weight: 900;
+  color: #d84e14;
+}
+
+.g-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  background: #f2f0eb;
+  color: #615b53;
+}
+
+/* —— 动效：错峰入场（--i 由列表索引驱动） —— */
+@keyframes gRise {
+  from { opacity: 0; transform: translateY(18px) scale(0.975); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.g-enter {
+  animation: gRise 320ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: calc(30ms + var(--i, 0) * 30ms);
+}
+
+@keyframes gBob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-7px) rotate(2deg); }
+}
+
+.g-bob { animation: gBob 2.6s ease-in-out infinite; }
+
+@keyframes gLiveTag {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+
+.g-live-tag { animation: gLiveTag 1.8s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .g-enter,
+  .g-bob,
+  .g-live-tag {
+    animation: none !important;
+  }
+  .g-btn,
+  .g-tile,
+  .g-tab {
+    transition: none !important;
+  }
+}
+
+
+/* —— 按压反馈：gamify 用位移而非缩放 —— */
+.g-press {
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.g-press:active {
+  transform: translateY(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g-press {
+    transition: none !important;
+  }
+  .g-press:active {
+    transform: none;
+  }
+}

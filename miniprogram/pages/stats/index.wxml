@@ -1,0 +1,130 @@
+<view class="page-veil"></view>
+
+<view class="page-wrap">
+  <view class="page-content">
+    <!-- 页头 -->
+    <view class="page-head stats-head anim-fade">
+      <text class="page-head-eyebrow">{{rangeLabel}}</text>
+      <text class="page-head-title">周期复盘</text>
+    </view>
+
+    <!-- 区间切换 -->
+    <view class="seg-wrap anim-rise d1">
+      <view class="seg-row">
+        <view
+          class="seg-item {{range === 'week' ? 'seg-active' : ''}}"
+          data-range="week"
+          bindtap="onSelectRange"
+        >本周</view>
+        <view
+          class="seg-item {{range === 'lastWeek' ? 'seg-active' : ''}}"
+          data-range="lastWeek"
+          bindtap="onSelectRange"
+        >上周</view>
+        <view
+          class="seg-item {{range === 'month' ? 'seg-active' : ''}}"
+          data-range="month"
+          bindtap="onSelectRange"
+        >本月</view>
+      </view>
+    </view>
+
+    <!-- 总额 -->
+    <view class="card card-pad total-card anim-rise d2">
+      <text class="stat-label">累计省下</text>
+      <view class="total-row">
+        <text class="total-value num-mono"><text class="total-unit">¥</text>{{totalYuanText}}</text>
+        <text class="total-delta {{deltaDown ? 'delta-down' : ''}}">{{deltaText}}</text>
+      </view>
+      <view class="total-meta">
+        <text class="meta-line">{{goalText}}</text>
+        <text class="meta-line num-mono">{{count}} 项已领</text>
+      </view>
+      <view class="thin-track total-track">
+        <view class="thin-fill" style="width: {{goalPct}}%"></view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="card empty-box anim-fade" wx:if="{{isEmpty}}">
+      <view class="empty-mark"></view>
+      <text class="empty-title">这个周期还没有领取记录</text>
+      <text class="empty-desc">在任意教程页点击「标记已领取」，这里会自动生成趋势与占比</text>
+      <text class="empty-note" wx:if="{{untimedCount > 0}}">另有 {{untimedCount}} 条历史记录未计时</text>
+      <view class="empty-action" bindtap="onOpenToday">去看今日雷达</view>
+    </view>
+
+    <block wx:else>
+      <!-- 7 日走势 -->
+      <view class="card card-pad anim-rise d2">
+        <view class="chart-head">
+          <text class="chart-title">近 7 日省下</text>
+          <text class="meta-line num-mono">{{avgText}}</text>
+        </view>
+        <view class="bar-row">
+          <view class="bar-col" wx:for="{{daily}}" wx:key="key">
+            <text class="bar-val num-mono">{{item.yuanText}}</text>
+            <view class="bar-track">
+              <view
+                class="bar-fill {{item.yuan > 0 ? (item.isToday ? 'bar-today' : 'bar-normal') : 'bar-zero'}}"
+                style="height: {{item.pct}}%"
+              ></view>
+            </view>
+            <text class="bar-label {{item.isToday ? 'bar-label-today' : ''}}">{{item.label}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 分类占比 -->
+      <view class="section-head">
+        <text class="section-title">分类占比</text>
+        <text class="section-hint">{{categories.length}} 类</text>
+      </view>
+      <view class="card card-pad cat-card anim-rise d3">
+        <view class="cat-row" wx:for="{{categories}}" wx:key="id">
+          <view class="cat-line">
+            <text class="cat-name">{{item.label}}</text>
+            <text class="cat-value num-mono">¥{{item.yuanText}}<text class="cat-pct">{{item.pct}}%</text></text>
+          </view>
+          <view class="thin-track">
+            <view class="thin-fill" style="width: {{item.barPct}}%"></view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 渠道贡献 -->
+      <view class="section-head">
+        <text class="section-title">渠道贡献</text>
+        <text class="section-hint">{{sources.length}} 个来源</text>
+      </view>
+      <view class="list-card anim-rise d3">
+        <view
+          class="source-row {{index > 0 ? 'row-sep' : ''}}"
+          wx:for="{{sources}}"
+          wx:key="name"
+        >
+          <view class="source-info">
+            <text class="source-name">{{item.name}}</text>
+            <text class="source-meta">{{item.count}} 条线索</text>
+          </view>
+          <text class="source-value num-mono">¥{{item.yuanText}}</text>
+        </view>
+      </view>
+
+      <!-- 徽标 -->
+      <view class="badge-row">
+        <text class="pill pill-mist">连续 {{streakDays}} 天</text>
+        <text class="pill pill-muted" wx:if="{{estimatedCount > 0}}">{{estimatedCount}} 条按历史顺序估算</text>
+        <text class="pill pill-muted" wx:if="{{untimedCount > 0}}">{{untimedCount}} 条未计时</text>
+      </view>
+    </block>
+
+    <view class="share-btn" bindtap="onShareStats">复制本期战绩</view>
+
+    <view
+      class="reestimate-btn"
+      wx:if="{{estimatedCount > 0 || untimedCount > 0}}"
+      bindtap="onReestimate"
+    >重新估算历史</view>
+  </view>
+</view>

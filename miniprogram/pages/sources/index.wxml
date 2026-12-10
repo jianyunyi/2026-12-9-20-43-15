@@ -1,0 +1,146 @@
+<view class="page-veil"></view>
+
+<view class="page-wrap">
+  <view class="page-content">
+    <view class="page-head anim-fade">
+      <text class="page-head-eyebrow">Sources</text>
+      <text class="page-head-title">雷达渠道</text>
+      <text class="page-head-sub">已启用 {{enabledCount}} / {{sources.length}} 个数据源</text>
+    </view>
+
+    <view class="seg-wrap anim-rise">
+      <view class="seg-row">
+        <view
+          class="seg-item {{subTab === 'channels' ? 'seg-active' : ''}}"
+          data-tab="channels"
+          bindtap="onSwitchSubTab"
+        >
+          数据源
+        </view>
+        <view
+          class="seg-item {{subTab === 'keywords' ? 'seg-active' : ''}}"
+          data-tab="keywords"
+          bindtap="onSwitchSubTab"
+        >
+          订阅与屏蔽
+        </view>
+      </view>
+    </view>
+
+    <block wx:if="{{subTab === 'channels'}}">
+      <view class="source-list">
+        <view
+          wx:for="{{sources}}"
+          wx:key="id"
+          class="source-row anim-stagger {{index > 0 ? 'source-sep' : ''}} {{item.enabled ? '' : 'source-off'}}"
+          style="--i: {{index}}"
+        >
+          <view class="source-info">
+            <view class="source-name">{{item.name}}</view>
+            <view class="source-meta">{{item.group}} · {{item.parserType}}</view>
+          </view>
+          <switch
+            checked="{{item.enabled}}"
+            color="#6E8CA3"
+            data-id="{{item.id}}"
+            bindchange="onToggleSource"
+          />
+        </view>
+      </view>
+
+      <view class="source-note">关闭任意渠道后，今日雷达会即时隐藏该来源的线索。</view>
+    </block>
+
+    <block wx:else>
+      <!-- 订阅 -->
+      <view class="section-head">
+        <text class="section-title">关键词订阅</text>
+        <text class="section-hint">命中优先</text>
+      </view>
+
+      <view class="rule-form">
+        <input
+          class="rule-input"
+          value="{{subInput}}"
+          maxlength="24"
+          placeholder="如 DeepSeek / 免费域名"
+          bindinput="onSubInput"
+          bindconfirm="onSubmitSubscribe"
+        />
+        <view class="rule-btn" bindtap="onSubmitSubscribe">添加</view>
+      </view>
+
+      <view class="chip-wrap" wx:if="{{subscribeKeywords.length > 0}}">
+        <view
+          wx:for="{{subscribeKeywords}}"
+          wx:key="*this"
+          class="chip chip-sub"
+          data-kind="subscribe"
+          data-kw="{{item}}"
+          bindtap="onRemoveKeyword"
+        >
+          {{item}} ×
+        </view>
+      </view>
+
+      <view class="suggest-label">快捷推荐</view>
+      <view class="chip-wrap">
+        <view
+          wx:for="{{suggestedSubscribe}}"
+          wx:key="*this"
+          class="chip chip-add"
+          data-kind="subscribe"
+          data-kw="{{item}}"
+          bindtap="onQuickAdd"
+        >
+          + {{item}}
+        </view>
+      </view>
+
+      <!-- 屏蔽 -->
+      <view class="section-head">
+        <text class="section-title">关键词屏蔽</text>
+        <text class="section-hint">个人黑名单</text>
+      </view>
+
+      <view class="rule-form">
+        <input
+          class="rule-input"
+          value="{{blockInput}}"
+          maxlength="24"
+          placeholder="如 仅限新用户 / 年付"
+          bindinput="onBlockInput"
+          bindconfirm="onSubmitBlock"
+        />
+        <view class="rule-btn rule-btn-dark" bindtap="onSubmitBlock">屏蔽</view>
+      </view>
+
+      <view class="chip-wrap" wx:if="{{blockKeywords.length > 0}}">
+        <view
+          wx:for="{{blockKeywords}}"
+          wx:key="*this"
+          class="chip chip-block"
+          data-kind="block"
+          data-kw="{{item}}"
+          bindtap="onRemoveKeyword"
+        >
+          {{item}} ×
+        </view>
+      </view>
+
+      <view class="suggest-label">常见降噪词</view>
+      <view class="chip-wrap">
+        <view
+          wx:for="{{suggestedBlock}}"
+          wx:key="*this"
+          class="chip chip-add"
+          data-kind="block"
+          data-kw="{{item}}"
+          bindtap="onQuickAdd"
+        >
+          − {{item}}
+        </view>
+      </view>
+    </block>
+  </view>
+</view>
