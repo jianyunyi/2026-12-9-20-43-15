@@ -239,7 +239,7 @@ async function fetchOne(entry: ReachableEntry): Promise<{ items: BuiltinItem[]; 
 }
 
 export interface CollectOptions {
-  /** 只用上游默认启用的源（默认 true） */
+  /** 只用上游默认启用的源（默认 false：实测可直连的 46 个全用） */
   onlyEnabled?: boolean;
   /** 忽略缓存强制重抓 */
   force?: boolean;
@@ -248,7 +248,7 @@ export interface CollectOptions {
 }
 
 export async function collectBuiltinFeed(options: CollectOptions = {}): Promise<BuiltinFeedResult> {
-  const { onlyEnabled = true, force = false, limit } = options;
+  const { onlyEnabled = false, force = false, limit } = options;
 
   if (!force && cache && Date.now() - cache.at < CACHE_TTL_MS) {
     return { ...cache.result, cached: true };

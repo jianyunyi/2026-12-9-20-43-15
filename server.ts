@@ -242,7 +242,8 @@ async function startServer() {
     const includeAll = req.query.all === '1';
 
     try {
-      const result = await collectBuiltinFeed({ onlyEnabled: !includeAll, force, limit });
+      // 默认用「实测可直连的全部源」；?enabled=1 收窄到上游默认启用的那批
+      const result = await collectBuiltinFeed({ onlyEnabled: req.query.enabled === '1', force, limit });
       res.json(result);
     } catch (error) {
       logger.error('builtin_feed_failed', describeError(error));
