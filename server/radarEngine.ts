@@ -333,7 +333,7 @@ async function fetchEpicFreeGames(): Promise<FreebieItem[]> {
   const url =
     'https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=zh-CN&country=CN&allowCountries=CN';
   const res = await fetch(url, {
-    signal: AbortSignal.timeout(6000),
+    signal: AbortSignal.timeout(15000),
     headers: { 'User-Agent': 'ShibeiRadar/1.0' },
   });
   if (!res.ok) throw new Error(`Epic HTTP ${res.status}`);
@@ -424,7 +424,7 @@ async function fetchEpicFreeGames(): Promise<FreebieItem[]> {
 
 async function fetchGamerPowerFreebies(): Promise<FreebieItem[]> {
   const res = await fetch('https://www.gamerpower.com/api/giveaways?sort-by=date', {
-    signal: AbortSignal.timeout(6000),
+    signal: AbortSignal.timeout(15000),
     headers: { 'User-Agent': 'ShibeiRadar/1.0' },
   });
   if (!res.ok) throw new Error(`GamerPower HTTP ${res.status}`);
@@ -488,7 +488,7 @@ async function fetchGamerPowerFreebies(): Promise<FreebieItem[]> {
 
 async function fetchV2exDeals(): Promise<FreebieItem[]> {
   const res = await fetch('https://www.v2ex.com/api/topics/show.json?node_name=deals', {
-    signal: AbortSignal.timeout(6000),
+    signal: AbortSignal.timeout(15000),
     headers: { 'User-Agent': 'ShibeiRadar/1.0' },
   });
   if (!res.ok) throw new Error(`V2EX HTTP ${res.status}`);
